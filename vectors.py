@@ -2,7 +2,7 @@
 
 import os
 import base64
-from langchain_community.document_loaders import UnstructuredPDFLoader
+from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.embeddings import HuggingFaceBgeEmbeddings
 from langchain_community.vectorstores import Qdrant
@@ -52,7 +52,7 @@ class EmbeddingsManager:
             raise FileNotFoundError(f"The file {pdf_path} does not exist.")
 
         # Load and preprocess the document
-        loader = UnstructuredPDFLoader(pdf_path)
+        loader = PyPDFLoader(pdf_path)
         docs = loader.load()
         if not docs:
             raise ValueError("No documents were loaded from the PDF.")
