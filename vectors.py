@@ -72,6 +72,7 @@ class EmbeddingsManager:
                 url=self.qdrant_url,
                 prefer_grpc=False,
                 collection_name=self.collection_name,
+                force_recreate=True,
             )
         except Exception as e:
             raise ConnectionError(f"Failed to connect to Qdrant: {e}")
